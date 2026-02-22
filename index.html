@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Descontos</title>
+</head>
+<body>
+    <main class="app">
+        <div class="card">
+            <h1>Calculadora de Descontos</h1>
+
+            <form id="discount-form" autocomplete="off">
+                <label class="field">
+                    <span>Preço original</span>
+                    <input type="number" id="price" placeholder="Ex: 199.90" min="0" step="0.01" required>
+                </label>
+
+                <label class="field">
+                    <span>Desconto (%)</span>
+                    <input type="number" id="discount" placeholder="Ex: 15" min="0" max="100" step="0.01" required>
+                </label>
+
+                <div class="row">
+                    <button type="button" id="calculate">Calcular</button>
+                    <button type="reset" id="reset" class="ghost">Limpar</button>
+                </div>
+
+                <div class="result" id="result" aria-live="polite">R$ 0,00</div>
+            </form>
+        </div>
+
+        <p class="credits">Feito por R8NAN/DEV — Insira valores e clique em Calcular</p>
+    </main>
+
+    <script>
+        const price = document.getElementById('price');
+        const discount = document.getElementById('discount');
+        const calculate = document.getElementById('calculate');
+        const result = document.getElementById('result');
+
+        function formatBRL(n){
+            return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        calculate.addEventListener('click', ()=>{
+            const p = parseFloat(price.value) || 0;
+            const d = parseFloat(discount.value) || 0;
+            if (p <= 0) { result.textContent = 'Informe um preço válido.'; return; }
+            if (d < 0 || d > 100) { result.textContent = 'Informe um desconto entre 0 e 100.'; return; }
+            const discounted = p * (1 - d/100);
+            result.innerHTML = `<div class="value">${formatBRL(discounted)}</div><div class="meta">Você economizou ${formatBRL(p - discounted)} (${d}%)</div>`;
+        });
+    </script>
+</body>
+</html>
